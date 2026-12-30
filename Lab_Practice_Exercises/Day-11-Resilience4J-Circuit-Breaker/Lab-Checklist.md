@@ -1,0 +1,11 @@
+# Day 10 checklist
+- [ ] Add Resilience4J dependency and AOP to Student Service.
+- [ ] Annotate the Course Service call with `@CircuitBreaker`.
+- [ ] Configure failure threshold and wait duration.
+- [ ] Implement and verify fallback method.
+- [ ] Start Eureka, Course Service and Student Service.
+- [ ] Confirm normal Course Service response.
+- [ ] Stop Course Service and trigger failures.
+- [ ] Verify fallback response.
+- [ ] Observe CLOSED, OPEN and HALF_OPEN states.
+- [ ] Save Postman and Actuator screenshots; commit to GitHub.

@@ -1,0 +1,43 @@
+{
+  "info": {
+    "name": "WTN Day 09 - Spring Cloud Gateway",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Students through Gateway",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/students"
+      }
+    },
+    {
+      "name": "Courses through Gateway",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/courses"
+      }
+    },
+    {
+      "name": "Marks through Gateway",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/marks"
+      }
+    },
+    {
+      "name": "Gateway health",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/actuator/health"
+      }
+    },
+    {
+      "name": "Gateway routes",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/actuator/gateway/routes"
+      }
+    }
+  ]
+}

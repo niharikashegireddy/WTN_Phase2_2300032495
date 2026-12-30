@@ -1,0 +1,40 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: API-GATEWAY
+  cloud:
+    gateway:
+      routes:
+        - id: student-service-route
+          uri: lb://STUDENT-SERVICE
+          predicates:
+            - Path=/api/students/**
+        - id: course-service-route
+          uri: lb://COURSE-SERVICE
+          predicates:
+            - Path=/api/courses/**
+        - id: marks-service-route
+          uri: lb://MARKS-SERVICE
+          predicates:
+            - Path=/api/marks/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    health:
+      show-details: always
+
+# lb:// uses Eureka service IDs and Spring Cloud LoadBalancer.
+# Keep the incoming /api/... path unchanged; backend controllers should expose matching paths.

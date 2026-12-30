@@ -1,0 +1,74 @@
+{
+  "info": {
+    "name": "Day 01 - Student REST API",
+    "description": "Postman requests for all five Student CRUD endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET all students",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/students"
+      }
+    },
+    {
+      "name": "GET student by ID",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/students/1"
+      }
+    },
+    {
+      "name": "POST create student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Neeraja Devi\",\n  \"department\": \"CSE\",\n  \"email\": \"neeraja@example.com\",\n  \"marks\": 91.5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "http://localhost:8080/students"
+      }
+    },
+    {
+      "name": "PUT update student ID 1",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Ananya Rao Updated\",\n  \"department\": \"CSE\",\n  \"email\": \"ananya.updated@example.com\",\n  \"marks\": 92.0\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "http://localhost:8080/students/1"
+      }
+    },
+    {
+      "name": "DELETE student ID 2",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:8080/students/2"
+      }
+    }
+  ]
+}

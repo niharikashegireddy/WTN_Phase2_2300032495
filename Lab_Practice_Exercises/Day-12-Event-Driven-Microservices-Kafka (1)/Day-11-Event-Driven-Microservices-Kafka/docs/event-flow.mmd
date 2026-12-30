@@ -1,0 +1,5 @@
+flowchart LR
+  A[Client / Postman] -->|POST student| B[Student Service :8081]
+  B -->|publish JSON event| C[(Kafka: student-events)]
+  C -->|consume as group| D[Marks Service :8083]
+  D --> E[Process / log event]

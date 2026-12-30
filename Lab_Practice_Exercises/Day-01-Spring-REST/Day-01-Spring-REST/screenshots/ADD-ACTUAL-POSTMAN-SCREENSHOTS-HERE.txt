@@ -1,0 +1,1 @@
+After running and testing the APIs, save your real Postman screenshots in this folder. Do not submit this note as evidence.

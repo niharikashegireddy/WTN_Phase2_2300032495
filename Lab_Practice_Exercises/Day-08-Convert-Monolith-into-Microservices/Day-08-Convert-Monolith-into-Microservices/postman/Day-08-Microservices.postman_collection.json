@@ -1,0 +1,44 @@
+{
+  "info": {
+    "name": "Wipro TalentNext Day 08 - Independent Microservices",
+    "description": "CRUD smoke tests for Student (8081), Course (8082), and Marks (8083).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "studentBase", "value": "http://localhost:8081"},
+    {"key": "courseBase", "value": "http://localhost:8082"},
+    {"key": "marksBase", "value": "http://localhost:8083"}
+  ],
+  "item": [
+    {
+      "name": "Student Service - 8081",
+      "item": [
+        {"name": "List students", "request": {"method": "GET", "url": "{{studentBase}}/students"}},
+        {"name": "Create student", "request": {"method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\"name\":\"Ananya Rao\",\"department\":\"CSE\",\"email\":\"ananya@example.com\"}"}, "url": "{{studentBase}}/students"}},
+        {"name": "Get student 1", "request": {"method": "GET", "url": "{{studentBase}}/students/1"}},
+        {"name": "Update student 1", "request": {"method": "PUT", "header": [{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\"name\":\"Ananya Rao Updated\",\"department\":\"IT\",\"email\":\"ananya@example.com\"}"}, "url": "{{studentBase}}/students/1"}},
+        {"name": "Delete student 1", "request": {"method": "DELETE", "url": "{{studentBase}}/students/1"}}
+      ]
+    },
+    {
+      "name": "Course Service - 8082",
+      "item": [
+        {"name": "List courses", "request": {"method":"GET","url":"{{courseBase}}/courses"}},
+        {"name": "Create course", "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"courseName\":\"Spring Boot\",\"durationWeeks\":6}"},"url":"{{courseBase}}/courses"}},
+        {"name": "Get course 1", "request": {"method":"GET","url":"{{courseBase}}/courses/1"}},
+        {"name": "Update course 1", "request": {"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"courseName\":\"Advanced Spring Boot\",\"durationWeeks\":8}"},"url":"{{courseBase}}/courses/1"}},
+        {"name": "Delete course 1", "request": {"method":"DELETE","url":"{{courseBase}}/courses/1"}}
+      ]
+    },
+    {
+      "name": "Marks Service - 8083",
+      "item": [
+        {"name": "List marks", "request": {"method":"GET","url":"{{marksBase}}/marks"}},
+        {"name": "Create marks", "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"studentId\":1,\"courseId\":1,\"score\":86}"},"url":"{{marksBase}}/marks"}},
+        {"name": "Get marks 1", "request": {"method":"GET","url":"{{marksBase}}/marks/1"}},
+        {"name": "Update marks 1", "request": {"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"studentId\":1,\"courseId\":1,\"score\":91}"},"url":"{{marksBase}}/marks/1"}},
+        {"name": "Delete marks 1", "request": {"method":"DELETE","url":"{{marksBase}}/marks/1"}}
+      ]
+    }
+  ]
+}

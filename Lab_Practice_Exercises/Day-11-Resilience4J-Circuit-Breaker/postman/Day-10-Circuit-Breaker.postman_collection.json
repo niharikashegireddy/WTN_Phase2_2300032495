@@ -1,0 +1,36 @@
+{
+  "info": {
+    "name": "WTN Day 10 - Resilience4J Circuit Breaker",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Call Course Service through Student Service",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/api/student-courses"
+      }
+    },
+    {
+      "name": "Circuit breaker health",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/actuator/health"
+      }
+    },
+    {
+      "name": "Circuit breaker metrics",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/actuator/circuitbreakers"
+      }
+    },
+    {
+      "name": "Circuit breaker events",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/actuator/circuitbreakerevents"
+      }
+    }
+  ]
+}

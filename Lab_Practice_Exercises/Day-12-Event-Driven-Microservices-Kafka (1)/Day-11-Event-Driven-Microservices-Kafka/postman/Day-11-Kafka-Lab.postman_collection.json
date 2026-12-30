@@ -1,0 +1,8 @@
+{
+  "info": {"name": "Day 11 - Kafka Event-Driven Microservices", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "item": [
+    {"name": "Create Student - publishes Kafka event", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "http://localhost:8081/api/students", "body": {"mode": "raw", "raw": "{\"studentId\":101,\"studentName\":\"Asha Rao\",\"department\":\"CSE\",\"email\":\"asha@example.com\",\"marks\":86}"}}},
+    {"name": "Get Student", "request": {"method": "GET", "url": "http://localhost:8081/api/students/101"}},
+    {"name": "Marks Service Health", "request": {"method": "GET", "url": "http://localhost:8083/actuator/health"}}
+  ]
+}
